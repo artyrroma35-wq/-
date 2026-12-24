@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23070b14'/><circle cx='16' cy='16' r='6' fill='%23f3ead8'/></svg>" />
+  <title>Канун — ночь двадцати четырёх мастеров</title>
+  <link rel="stylesheet" href="css/night.css" />
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <div class="brand">
+      <p class="eyebrow">канун</p>
+      <h1>Ночь собирают<br />двадцать четыре<br />мастера</h1>
+    </div>
+    <div class="tools">
+      <button type="button" id="btn-sound" class="tool" aria-pressed="false">Звук</button>
+      <button type="button" id="btn-all" class="tool">Вся ночь</button>
+      <button type="button" id="btn-again" class="tool">Другая ночь</button>
+    </div>
+  </header>
+
+  <p class="count" id="count">00 / 24</p>
+  <p class="hint" id="hint">Коснитесь звезды или номера внизу — мастер расскажет, что он сделал.</p>
+
+  <aside class="card" id="card" hidden>
+    <button type="button" class="card-close" id="card-close" aria-label="Закрыть">×</button>
+    <p class="card-craft" id="card-craft"></p>
+    <h2 id="card-name"></h2>
+    <p class="card-line" id="card-line"></p>
+    <p class="card-whisper" id="card-whisper"></p>
+  </aside>
+
+  <footer class="dock" id="dock" aria-label="Мастера"></footer>
+
+  <div class="boot" id="boot">
+    <p>Мастера просыпаются…</p>
+  </div>
+
+  <script src="js/registry.js"></script>
+  <script src="js/crafts/01-cartographer.js"></script>
+  <script src="js/crafts/02-astronomer.js"></script>
+  <script src="js/crafts/03-north.js"></script>
+  <script src="js/crafts/04-shadow.js"></script>
+  <script src="js/crafts/05-architect.js"></script>
+  <script src="js/crafts/06-glazier.js"></script>
+  <script src="js/crafts/07-baker.js"></script>
+  <script src="js/crafts/08-lamplighter.js"></script>
+  <script src="js/crafts/09-river.js"></script>
+  <script src="js/crafts/10-snow.js"></script>
+  <script src="js/crafts/11-gardener.js"></script>
+  <script src="js/crafts/12-weaver.js"></script>
+  <script src="js/crafts/13-clock.js"></script>
+  <script src="js/crafts/14-bell.js"></script>
+  <script src="js/crafts/15-composer.js"></script>
+  <script src="js/crafts/16-poet.js"></script>
+  <script src="js/crafts/17-storyteller.js"></script>
+  <script src="js/crafts/18-birds.js"></script>
+  <script src="js/crafts/19-silence.js"></script>
+  <script src="js/crafts/20-light.js"></script>
+  <script src="js/crafts/21-chronicle.js"></script>
+  <script src="js/crafts/22-seeker.js"></script>
+  <script src="js/crafts/23-conductor.js"></script>
+  <script src="js/crafts/24-threshold.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

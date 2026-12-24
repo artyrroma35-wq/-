@@ -1,0 +1,283 @@
+:root {
+  --ink: #070b14;
+  --paper: #f3ead8;
+  --paper-dim: #d9cbb3;
+  --amber: #e2b15a;
+  --line: rgba(243, 234, 216, 0.16);
+  --card: rgba(12, 16, 28, 0.88);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  overflow: hidden;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: calc(18px + var(--safe-t)) 18px 12px;
+  pointer-events: none;
+}
+
+.tools, .tool, .card, .dock, .hint { pointer-events: auto; }
+.brand { pointer-events: none; }
+
+.eyebrow {
+  margin: 0 0 6px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--amber);
+}
+
+h1 {
+  margin: 0;
+  max-width: 14ch;
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(28px, 6vw, 52px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-content: flex-start;
+  gap: 8px;
+  max-width: 46vw;
+}
+
+.tool {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(7, 11, 20, 0.45);
+  color: var(--paper);
+  border-radius: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: 400 13px/1 "Segoe UI", sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.tool[aria-pressed="true"] {
+  background: rgba(226, 177, 90, 0.18);
+  color: var(--amber);
+  border-color: rgba(226, 177, 90, 0.45);
+}
+
+.tool:focus-visible,
+.pip:focus-visible,
+.card-close:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.count {
+  position: fixed;
+  left: 18px;
+  bottom: calc(108px + var(--safe-b));
+  z-index: 3;
+  margin: 0;
+  color: rgba(243, 234, 216, 0.78);
+  font: 500 13px/1 "Iowan Old Style", Palatino, Georgia, serif;
+  pointer-events: none;
+}
+
+.hint {
+  position: fixed;
+  left: 18px;
+  right: 18px;
+  bottom: calc(86px + var(--safe-b));
+  z-index: 3;
+  margin: 0;
+  color: #e8dcc6;
+  font-size: 14px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+.card {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: calc(84px + var(--safe-b));
+  z-index: 4;
+  max-width: 420px;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  backdrop-filter: blur(6px);
+}
+
+.card-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--paper-dim);
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.card-craft {
+  margin: 0 28px 6px 0;
+  color: var(--amber);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  font-weight: 500;
+  font-size: 28px;
+}
+
+.card-line, .card-whisper {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.card-whisper {
+  margin-top: 10px;
+  color: var(--paper-dim);
+  font-size: 14px;
+}
+
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 14px calc(12px + var(--safe-b));
+  background: linear-gradient(to top, rgba(7, 11, 20, 0.55), rgba(7, 11, 20, 0));
+  scrollbar-width: none;
+}
+
+.dock::-webkit-scrollbar { display: none; }
+
+.pip {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(7, 11, 20, 0.55);
+  color: var(--paper);
+  font: 700 11px/1 "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+.pip[aria-pressed="true"] {
+  background: rgba(226, 177, 90, 0.2);
+  color: var(--amber);
+  border-color: rgba(226, 177, 90, 0.5);
+}
+
+.pip.sleeping {
+  opacity: 0.62;
+  color: var(--paper-dim);
+}
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  transition: opacity 0.6s ease;
+}
+
+.boot.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.boot p {
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  font-size: 22px;
+}
+
+@media (max-width: 700px) {
+  .top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  h1 {
+    max-width: none;
+    font-size: 34px;
+  }
+
+  .tools {
+    max-width: none;
+    justify-content: flex-start;
+  }
+
+  .hint {
+    bottom: calc(70px + var(--safe-b));
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .count { bottom: calc(112px + var(--safe-b)); }
+}
+
+@media (max-height: 500px) {
+  h1 { font-size: 28px; }
+  .card {
+    top: auto;
+    bottom: calc(72px + var(--safe-b));
+    max-height: 42vh;
+    overflow: auto;
+  }
+}
+
+@media (min-width: 860px) {
+  .card {
+    left: auto;
+    right: 22px;
+    bottom: 92px;
+    width: 380px;
+  }
+
+  .hint { right: 420px; }
+}

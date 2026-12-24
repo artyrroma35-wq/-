@@ -55,11 +55,15 @@
     async enable() {
       ensure();
       if (!ctx) return false;
-      if (ctx.state === "suspended") {
-        await Promise.race([
-          ctx.resume(),
-          new Promise((resolve) => setTimeout(resolve, 500)),
-        ]);
+      if (ctx.state === "suspended" || ctx.state === "interrupted") {
+        try {
+          await Promise.race([
+            ctx.resume(),
+            new Promise((resolve) => setTimeout(resolve, 500)),
+          ]);
+        } catch (err) {
+          return false;
+        }
       }
       if (ctx.state === "suspended") return false;
       enabled = true;

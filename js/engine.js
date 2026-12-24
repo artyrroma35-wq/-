@@ -19,6 +19,7 @@
     houses: [],
     flakesFrost: [],
     running: true,
+    frameId: 0,
   };
 
   function mulberry32(a) {
@@ -427,33 +428,44 @@
   }
 
   function frame(now) {
+    state.frameId = 0;
     if (!state.running) return;
-    const dt = state.lastNow ? Math.min(0.05, (now - state.lastNow) / 1000) : 0.016;
-    state.lastNow = now;
-    state.t = now / 1000;
-    if (!state.all) state.wake = Math.min(1, state.wake + dt * 0.038);
-    ctx.clearRect(0, 0, state.w, state.h);
-    drawSky();
-    drawStars(Math.max(levelOf("astronomer"), 0.15));
-    drawAurora(levelOf("north"));
-    drawMoon(levelOf("shadow"));
-    drawHills(levelOf("cartographer"));
-    drawVillage(
-      levelOf("architect"),
-      levelOf("glazier"),
-      levelOf("baker"),
-      levelOf("lamplighter")
-    );
-    drawRiver(levelOf("river"));
-    drawFrost(levelOf("gardener"));
-    drawSnow(levelOf("snow"));
-    drawGround(Math.max(levelOf("snow"), levelOf("cartographer") * 0.4));
-    drawWeaver(levelOf("weaver"));
-    drawCraftStars();
-    drawClock(levelOf("clock"));
-    drawAccents();
-    drawVignette();
-    requestAnimationFrame(frame);
+    try {
+      const dt = state.lastNow ? Math.min(0.05, (now - state.lastNow) / 1000) : 0.016;
+      state.lastNow = now;
+      state.t = now / 1000;
+      if (!state.all) state.wake = Math.min(1, state.wake + dt * 0.038);
+      ctx.clearRect(0, 0, state.w, state.h);
+      drawSky();
+      drawStars(Math.max(levelOf("astronomer"), 0.15));
+      drawAurora(levelOf("north"));
+      drawMoon(levelOf("shadow"));
+      drawHills(levelOf("cartographer"));
+      drawVillage(
+        levelOf("architect"),
+        levelOf("glazier"),
+        levelOf("baker"),
+        levelOf("lamplighter")
+      );
+      drawRiver(levelOf("river"));
+      drawFrost(levelOf("gardener"));
+      drawSnow(levelOf("snow"));
+      drawGround(Math.max(levelOf("snow"), levelOf("cartographer") * 0.4));
+      drawWeaver(levelOf("weaver"));
+      drawCraftStars();
+      drawClock(levelOf("clock"));
+      drawAccents();
+      drawVignette();
+    } catch (err) {
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+    }
+    state.frameId = requestAnimationFrame(frame);
+  }
+
+  function scheduleFrame() {
+    if (!state.running || state.frameId) return;
+    state.frameId = requestAnimationFrame(frame);
   }
 
   function hitTest(clientX, clientY) {
@@ -479,7 +491,7 @@
     start() {
       resize();
       rebuild((Date.now() % 100000) + 17);
-      requestAnimationFrame(frame);
+      scheduleFrame();
     },
     setPointer(x, y) {
       state.pointer.x = x / state.w;
@@ -500,12 +512,16 @@
     craftLevel,
   };
 
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", () => {
+    const prevW = state.w;
+    resize();
+    if (state.snow.length && (prevW < 700) !== (state.w < 700)) rebuild(state.seed);
+  });
   document.addEventListener("visibilitychange", () => {
     state.running = document.visibilityState === "visible";
     if (state.running) {
       state.lastNow = 0;
-      requestAnimationFrame(frame);
+      scheduleFrame();
     }
   });
 })();

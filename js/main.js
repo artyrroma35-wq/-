@@ -7,7 +7,7 @@
   const hint = document.getElementById("hint");
   const btnSound = document.getElementById("btn-sound");
   let lastWake = -1;
-  let lineIndex = 0;
+  const lineCursor = new Map();
 
   function crafts() {
     return window.KANUN.crafts.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
@@ -41,10 +41,11 @@
     if (!craft) return;
     engine.state.selected = craft.id;
     const lines = craft.lines && craft.lines.length ? craft.lines : ["Мастер молчит, но работа уже на небе."];
-    lineIndex = (lineIndex + 1) % lines.length;
+    const lineIndex = lineCursor.get(craft.id) || 0;
+    lineCursor.set(craft.id, (lineIndex + 1) % lines.length);
     document.getElementById("card-craft").textContent = craft.craft || "";
     document.getElementById("card-name").textContent = craft.name || "";
-    document.getElementById("card-line").textContent = lines[lineIndex % lines.length];
+    document.getElementById("card-line").textContent = lines[lineIndex];
     document.getElementById("card-whisper").textContent = craft.whisper || "";
     card.hidden = false;
     hint.hidden = true;
@@ -103,7 +104,12 @@
       btnSound.setAttribute("aria-pressed", "false");
       btnSound.textContent = "Звук";
     } else {
-      const ok = await audio.enable();
+      let ok = false;
+      try {
+        ok = await audio.enable();
+      } catch (err) {
+        ok = false;
+      }
       btnSound.setAttribute("aria-pressed", ok ? "true" : "false");
       btnSound.textContent = ok ? "Тише" : "Звук";
     }

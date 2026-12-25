@@ -1,0 +1,19 @@
+{
+  "name": "blokmir",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Блокмир — браузерная 3D-площадка с блочным аватаром, площадью и мини-играми",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "node --test tests/physics.test.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

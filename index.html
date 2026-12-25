@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Блокмир</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232ecc71'/><rect x='8' y='8' width='16' height='16' rx='2' fill='%23f5c7a1'/></svg>" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="css2d"></div>
+
+    <div id="menu">
+      <div class="hero">
+        <h1>Блокмир</h1>
+        <p>Блочный 3D-мир: площадь, обби, гонка, стройка и догонялки. Бегай, прыгай и собирай монеты.</p>
+        <div class="row">
+          <button class="primary" id="btn-play">Играть</button>
+          <button id="btn-avatar">Аватар</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="hud" class="hidden">
+      <div class="topbar">
+        <div class="brand">Блокмир</div>
+        <div class="stats">
+          <div class="stat" id="place-name">Площадь</div>
+          <div class="stat" id="coin-count">50</div>
+          <button id="btn-shop">Магазин</button>
+          <button id="btn-look">Аватар</button>
+          <button id="btn-menu">Меню</button>
+        </div>
+      </div>
+      <div class="banner" id="banner"></div>
+      <div id="crosshair" class="hidden"></div>
+      <div class="side" id="player-list"></div>
+      <div class="chat">
+        <div class="chat-log" id="chat-log"></div>
+        <form id="chat-form">
+          <input id="chat-input" maxlength="80" placeholder="Сообщение... Enter" />
+        </form>
+      </div>
+      <div class="hotbar" id="hotbar"></div>
+      <div class="touch" id="touch">
+        <button id="btn-jump" type="button">Прыжок</button>
+        <button id="btn-use" type="button">Ещё</button>
+      </div>
+    </div>
+
+    <div id="modal-avatar" class="modal hidden">
+      <div class="panel">
+        <h2>Аватар</h2>
+        <p>Цвет кожи</p>
+        <div class="swatches" id="skin-swatches"></div>
+        <p>Футболка</p>
+        <div class="swatches" id="shirt-swatches"></div>
+        <p>Штаны</p>
+        <div class="swatches" id="pants-swatches"></div>
+        <div class="row">
+          <button class="primary" id="avatar-done">Готово</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-shop" class="modal hidden">
+      <div class="panel">
+        <h2>Магазин</h2>
+        <p id="shop-coins">Монеты: 50</p>
+        <div class="hats" id="hat-list"></div>
+        <div class="row" style="margin-top:16px">
+          <button class="primary" id="shop-done">Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#102016" />
+    <title>Змейка</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23102016'/><circle cx='12' cy='16' r='6' fill='%233dcc7a'/><circle cx='20' cy='16' r='5' fill='%237dffb0'/><circle cx='22' cy='14' r='1.2' fill='%23102016'/><circle cx='25' cy='11' r='3' fill='%23e24b3b'/></svg>"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hud">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"></span>
+          <h1>Змейка</h1>
+        </div>
+        <div class="scores">
+          <div class="score">
+            <span>Счёт</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="score">
+            <span>Рекорд</span>
+            <strong id="best">0</strong>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button type="button" id="btn-sound" aria-pressed="false">Звук</button>
+          <button type="button" id="btn-pause">Пауза</button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <canvas id="board" width="640" height="640" aria-label="Игровое поле"></canvas>
+
+        <div class="overlay" id="overlay-start">
+          <div class="card">
+            <p class="eyebrow">Классика</p>
+            <h2>Змейка</h2>
+            <p>Собирайте яблоки, растите и не врезайтесь в стены и в собственный хвост. Каждое пятое яблоко вызывает золотое.</p>
+            <button type="button" class="primary" id="btn-start">Играть</button>
+            <p class="hint">Стрелки, WASD или свайп по полю</p>
+          </div>
+        </div>
+
+        <div class="overlay hidden" id="overlay-pause">
+          <div class="card">
+            <h2>Пауза</h2>
+            <p>Поле замерло. Можно продолжить или начать заново.</p>
+            <div class="row">
+              <button type="button" class="primary" id="btn-resume">Продолжить</button>
+              <button type="button" id="btn-restart-pause">Заново</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overlay hidden" id="overlay-end">
+          <div class="card">
+            <p class="eyebrow" id="end-kicker">Игра окончена</p>
+            <h2 id="end-title">Столкновение</h2>
+            <p id="end-text">Змейка врезалась. Попробуйте ещё раз.</p>
+            <p class="final-score">Счёт: <strong id="end-score">0</strong></p>
+            <button type="button" class="primary" id="btn-restart">Ещё раз</button>
+          </div>
+        </div>
+      </main>
+
+      <nav class="pad" aria-label="Управление">
+        <button type="button" data-dir="up" aria-label="Вверх">▲</button>
+        <button type="button" data-dir="left" aria-label="Влево">◀</button>
+        <button type="button" data-dir="down" aria-label="Вниз">▼</button>
+        <button type="button" data-dir="right" aria-label="Вправо">▶</button>
+      </nav>
+    </div>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

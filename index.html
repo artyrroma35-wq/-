@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#070814" />
+    <meta name="description" content="Neon Dash — ритм-платформер: куб, корабль, шар и волна. Прыгай в такт и пройди три уровня." />
+    <title>Neon Dash</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="Игровое поле Neon Dash"></canvas>
+
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="hud-chip" id="attempt-label">Попытка 1</div>
+          <div class="progress-wrap" aria-hidden="true">
+            <div class="progress-bar" id="progress-bar"></div>
+            <div class="progress-text" id="progress-text">0%</div>
+          </div>
+          <div class="hud-actions">
+            <button type="button" class="icon-btn" id="practice-btn" title="Практика">◆</button>
+            <button type="button" class="icon-btn" id="mute-btn" title="Звук">♪</button>
+            <button type="button" class="icon-btn" id="pause-btn" title="Пауза">❚❚</button>
+          </div>
+        </div>
+        <div class="hud-bottom">
+          <div id="mode-label">Куб</div>
+          <div id="hint-label">Пробел, клик или касание — прыжок</div>
+        </div>
+      </div>
+
+      <section id="menu" class="screen">
+        <div class="menu-bg"></div>
+        <div class="menu-card">
+          <p class="eyebrow">ритм-платформер</p>
+          <h1>NEON DASH</h1>
+          <p class="tagline">Прыгай в такт. Не врезайся в шипы. Пройди все режимы.</p>
+
+          <div class="level-list" id="level-list"></div>
+
+          <div class="menu-row">
+            <button type="button" class="primary-btn" id="play-btn">Играть</button>
+            <button type="button" class="ghost-btn" id="practice-toggle">Практика: выкл</button>
+          </div>
+
+          <div class="customize">
+            <span>Цвет куба</span>
+            <div class="swatches" id="swatches"></div>
+          </div>
+
+          <p class="controls-help">
+            Компьютер: пробел, клик, ↑. Телефон: касание экрана. В практике клавиша Z ставит чекпоинт.
+          </p>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen hidden">
+        <div class="menu-card compact">
+          <h2>Пауза</h2>
+          <button type="button" class="primary-btn" id="resume-btn">Продолжить</button>
+          <button type="button" class="ghost-btn" id="restart-btn">Заново</button>
+          <button type="button" class="ghost-btn" id="quit-btn">В меню</button>
+        </div>
+      </section>
+
+      <section id="complete-screen" class="screen hidden">
+        <div class="menu-card compact">
+          <p class="eyebrow">уровень пройден</p>
+          <h2 id="complete-title">Победа</h2>
+          <p id="complete-stats"></p>
+          <button type="button" class="primary-btn" id="next-btn">Дальше</button>
+          <button type="button" class="ghost-btn" id="complete-menu-btn">В меню</button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "name": "neon-dash",
+  "name": "physics-sandbox",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -10,5 +10,9 @@
   },
   "devDependencies": {
     "vite": "^6.3.5"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "three": "^0.188.0"
   }
 }

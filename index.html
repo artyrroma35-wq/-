@@ -3,78 +3,61 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-    <meta name="theme-color" content="#070814" />
-    <meta name="description" content="Neon Dash — ритм-платформер: куб, корабль, шар и волна. Прыгай в такт и пройди три уровня." />
-    <title>Neon Dash</title>
+    <meta name="theme-color" content="#12151c" />
+    <meta
+      name="description"
+      content="Трёхмерная физическая песочница: сферы, кубы и цилиндры падают, отскакивают и складываются в стопки."
+    />
+    <title>Песочница</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <div id="app">
-      <canvas id="game" aria-label="Игровое поле Neon Dash"></canvas>
+      <canvas id="view" aria-label="Трёхмерная физическая песочница"></canvas>
 
-      <div id="hud" class="hidden">
-        <div class="hud-top">
-          <div class="hud-chip" id="attempt-label">Попытка 1</div>
-          <div class="progress-wrap" aria-hidden="true">
-            <div class="progress-bar" id="progress-bar"></div>
-            <div class="progress-text" id="progress-text">0%</div>
-          </div>
-          <div class="hud-actions">
-            <button type="button" class="icon-btn" id="practice-btn" title="Практика">◆</button>
-            <button type="button" class="icon-btn" id="mute-btn" title="Звук">♪</button>
-            <button type="button" class="icon-btn" id="pause-btn" title="Пауза">❚❚</button>
-          </div>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">3D-физика</p>
+          <h1>Песочница</h1>
         </div>
-        <div class="hud-bottom">
-          <div id="mode-label">Куб</div>
-          <div id="hint-label">Пробел, клик или касание — прыжок</div>
+        <div class="stats">
+          <span id="body-count">Тел: 0</span>
+          <span id="status-label">Загрузка…</span>
+        </div>
+      </header>
+
+      <p class="hint" id="hint">
+        Клик — создать фигуру. Потяните по пустому месту — бросить. Правая кнопка или два пальца — камера.
+      </p>
+
+      <div class="toolbar" id="toolbar">
+        <div class="tool-row" role="toolbar" aria-label="Инструменты">
+          <button type="button" class="tool active" data-tool="sphere" aria-pressed="true">Сфера</button>
+          <button type="button" class="tool" data-tool="box" aria-pressed="false">Куб</button>
+          <button type="button" class="tool" data-tool="cylinder" aria-pressed="false">Цилиндр</button>
+          <button type="button" class="tool" data-tool="drag" aria-pressed="false">Тащить</button>
+          <button type="button" class="tool danger" id="clear-btn">Очистить</button>
+        </div>
+
+        <div class="sliders">
+          <label class="slider">
+            <span>Гравитация <strong id="gravity-value">9.8</strong></span>
+            <input id="gravity" type="range" min="0" max="30" step="0.1" value="9.8" />
+          </label>
+          <label class="slider">
+            <span>Упругость <strong id="bounce-value">0.35</strong></span>
+            <input id="bounce" type="range" min="0" max="1" step="0.01" value="0.35" />
+          </label>
         </div>
       </div>
 
-      <section id="menu" class="screen">
-        <div class="menu-bg"></div>
-        <div class="menu-card">
-          <p class="eyebrow">ритм-платформер</p>
-          <h1>NEON DASH</h1>
-          <p class="tagline">Прыгай в такт. Не врезайся в шипы. Пройди все режимы.</p>
-
-          <div class="level-list" id="level-list"></div>
-
-          <div class="menu-row">
-            <button type="button" class="primary-btn" id="play-btn">Играть</button>
-            <button type="button" class="ghost-btn" id="practice-toggle">Практика: выкл</button>
-          </div>
-
-          <div class="customize">
-            <span>Цвет куба</span>
-            <div class="swatches" id="swatches"></div>
-          </div>
-
-          <p class="controls-help">
-            Компьютер: пробел, клик, ↑. Телефон: касание экрана. В практике клавиша Z ставит чекпоинт.
-          </p>
+      <div id="loader" class="loader">
+        <div class="loader-card">
+          <strong>Песочница</strong>
+          <span>Запускаю физику…</span>
         </div>
-      </section>
-
-      <section id="pause-screen" class="screen hidden">
-        <div class="menu-card compact">
-          <h2>Пауза</h2>
-          <button type="button" class="primary-btn" id="resume-btn">Продолжить</button>
-          <button type="button" class="ghost-btn" id="restart-btn">Заново</button>
-          <button type="button" class="ghost-btn" id="quit-btn">В меню</button>
-        </div>
-      </section>
-
-      <section id="complete-screen" class="screen hidden">
-        <div class="menu-card compact">
-          <p class="eyebrow">уровень пройден</p>
-          <h2 id="complete-title">Победа</h2>
-          <p id="complete-stats"></p>
-          <button type="button" class="primary-btn" id="next-btn">Дальше</button>
-          <button type="button" class="ghost-btn" id="complete-menu-btn">В меню</button>
-        </div>
-      </section>
+      </div>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>
